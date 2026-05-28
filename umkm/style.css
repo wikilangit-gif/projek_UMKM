@@ -1,0 +1,456 @@
+/* style.css */
+
+/* ==========================================================================
+   1. RESET & PREMIUM BASE SETUP
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Biar transisi klik tombol ke menu bawah jadi halus meluncur */
+}
+
+body {
+    background-color: #111827; /* Latar Belakang Utama Request Anda */
+    color: #F8FAFC;
+    font-family: 'Lexend', sans-serif; /* Font body modern & bersih */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. STICKY NAVIGATION BAR
+   ========================================================================== */
+nav {
+    background-color: #0B0F19; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+nav h1 span {
+    color: #D97706; 
+    font-weight: 400;
+}
+
+nav .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav .nav-menu span {
+    font-size: 13px;
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94A3B8;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #D97706;
+}
+
+/* ==========================================================================
+   3. HERO ZONE SYSTEM (Split Layout)
+   ========================================================================== */
+.hero-zone {
+    width: 100%;
+    height: 100vh; 
+    background-color: #0B0F19;
+    display: table; 
+    table-layout: fixed;
+    padding-top: 75px; 
+}
+
+.hero-left {
+    display: table-cell;
+    width: 45%;
+    vertical-align: middle;
+    padding: 0 4% 0 6%;
+    text-align: left;
+}
+
+.hero-left h2 {
+    font-family: 'Playfair Display', serif; /* Font judul khas makanan mewah */
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-left h2 span {
+    color: #D97706;
+    font-style: italic; /* Sentuhan estetis kuliner profesional */
+}
+
+.hero-left p {
+    color: #94A3B8;
+    font-size: 15.5px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 45px;
+    max-width: 500px;
+}
+
+/* Tombol Pilih Makanan Baru */
+.btn-pilih-makanan {
+    display: inline-block;
+    padding: 16px 36px;
+    background-color: #D97706;
+    color: #0B0F19;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 50px; /* Rounded pill elegan */
+    box-shadow: 0 10px 25px rgba(217, 119, 6, 0.25);
+    transition: all 0.3s ease;
+}
+
+.btn-pilih-makanan:hover {
+    transform: translateY(-3px);
+    background-color: #b45309;
+    color: #ffffff;
+    box-shadow: 0 15px 30px rgba(217, 119, 6, 0.4);
+}
+
+.hero-right {
+    display: table-cell;
+    width: 55%;
+    vertical-align: middle;
+    height: 100%;
+    position: relative;
+}
+
+.hero-image-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-image-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #0B0F19 0%, rgba(11, 15, 25, 0.8) 15%, rgba(11, 15, 25, 0) 60%);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   4. FOLUPI UMKM SECTION (Value Proposition)
+   ========================================================================== */
+.folupi-section {
+    background-color: #0B0F19;
+    padding: 100px 6%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.folupi-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.folupi-tag {
+    color: #D97706;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.folupi-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.folupi-container h2 span {
+    color: #D97706;
+}
+
+.folupi-desc {
+    color: #94A3B8;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+.folupi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.folupi-card {
+    background-color: #111827;
+    padding: 40px 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.folupi-card:hover {
+    transform: translateY(-5px);
+}
+
+.folupi-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.folupi-card h4 {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.folupi-card p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. ETALASE MENU MAKANAN
+   ========================================================================== */
+main {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 100px 6%;
+}
+
+.kategori-section-bawah {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 25px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #ffffff; 
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.kategori-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-kategori {
+    padding: 12px 26px;
+    background-color: rgba(255, 255, 255, 0.02);
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 30px; /* Kategori berbentuk kapsul estetik */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.25s ease;
+}
+
+.btn-kategori:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-kategori.aktif {
+    background-color: #D97706;
+    color: #0B0F19;
+    border-color: #D97706;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.2);
+}
+
+/* Grid & Cards Container */
+.grid-produk {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background-color: #1E293B; /* Warna card kontras pop-out di atas background #111827 */
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    border-color: rgba(217, 119, 6, 0.3); 
+}
+
+.card-img-frame {
+    width: 100%;
+    height: 240px;
+    background-color: #0F172A;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .card-img-frame img {
+    transform: scale(1.04);
+}
+
+.badge-stok {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-stok.tersedia { background-color: rgba(20, 83, 45, 0.9); color: #4ADE80; border: 1px solid rgba(74, 222, 128, 0.3); }
+.badge-stok.habis { background-color: rgba(127, 29, 29, 0.9); color: #F87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+
+.card-body {
+    padding: 30px;
+}
+
+.card-kategori {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #D97706; 
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.card-body h4 {
+    font-family: 'Playfair Display', serif; /* Font hidangan berkelas */
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.card-body p {
+    font-size: 14px;
+    color: #94A3B8;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+.card-footer {
+    padding: 24px 30px;
+    background-color: rgba(15, 23, 42, 0.4); 
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.harga-box span {
+    display: block;
+    font-size: 10px;
+    color: #64748B;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.harga-box strong {
+    font-size: 20px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.btn-order {
+    padding: 12px 24px;
+    background-color: #D97706; 
+    color: #0B0F19;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: 1px solid #D97706;
+}
+
+.btn-order:hover {
+    background-color: #b45309;
+    border-color: #b45309;
+    color: #ffffff;
+}
+
+.btn-order.disabled {
+    background: #334155;
+    color: #64748B;
+    border-color: #334155;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   6. MINIMALIST FOOTER
+   ========================================================================== */
+footer {
+    background-color: #0B0F19;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748B;
+}
+
+footer p strong {
+    color: #ffffff;
+}
